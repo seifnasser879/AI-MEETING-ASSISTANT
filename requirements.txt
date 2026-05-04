@@ -1,0 +1,29 @@
+fastapi
+uvicorn[standard]
+
+python-dotenv
+
+pydantic
+
+openai
+langchain
+tiktoken
+
+
+crewai
+
+# Text processing
+numpy
+pandas
+
+# Audio processing
+pydub
+ffmpeg-python
+
+# Optional ML / NLP support
+transformers
+torch
+
+# Utilities
+requests
+tqdm
