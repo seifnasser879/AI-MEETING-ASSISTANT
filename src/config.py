@@ -18,7 +18,6 @@ index_path=os.path.join (BASE_DIR, "index")
 model_path=os.path.join(BASE_DIR,"models","tiny")
 device = -1 # device 
 groq_api=os.getenv("groq")
-gemeni_api=os.getenv("GEMINI_API_KEY")
 cohere_api=os.getenv("cohere_api")
 llm = LLM(                                 # LLM for the agents 
     model="groq/llama-3.1-8b-instant",
