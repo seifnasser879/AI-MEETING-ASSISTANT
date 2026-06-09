@@ -1,61 +1,61 @@
 version: '3.8'
 
 services:
-  # Streamlit Frontend
-  streamlit:
-    build: .
-    container_name: ai-meeting-assistant-streamlit
-    ports:
-      - "8501:8501"
-    environment:
-      - GROQ_API_KEY=${GROQ_API_KEY}
-      - COHERE_API_KEY=${COHERE_API_KEY}
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
-      - PYTHONUNBUFFERED=1
-    volumes:
-      - ./audio:/app/audio
-      - ./text:/app/text
-      - ./index:/app/index
-      - ./models:/app/models
-    networks:
-      - app-network
-    command: streamlit run src/app.py --server.address=0.0.0.0 --server.port=8501
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 5s
-
-  # FastAPI Backend (Optional)
-  fastapi:
-    build: .
-    container_name: ai-meeting-assistant-api
+  ai-meeting-assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    container_name: ai-meeting-assistant
+    
     ports:
       - "8000:8000"
+    
     environment:
-      - GROQ_API_KEY=${GROQ_API_KEY}
-      - COHERE_API_KEY=${COHERE_API_KEY}
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      # API Keys - Replace with your actual keys
+      - GROQ_API=${GROQ_API}
+      - COHERE_API=${COHERE_API}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - OPENAI=${OPENAI:-}
+      
+      # Application Settings
       - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    
     volumes:
+      # Persist data directories
       - ./audio:/app/audio
       - ./text:/app/text
       - ./index:/app/index
       - ./models:/app/models
-    networks:
-      - app-network
-    command: uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Resource limits (adjust based on your needs)
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 8G
+        reservations:
+          cpus: '2'
+          memory: 4G
+    
+    # Health check
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/docs"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 5s
-
-networks:
-  app-network:
-    driver: bridge
+      start_period: 40s
+    
+    # Logging
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 volumes:
   audio:

@@ -19,6 +19,7 @@ pandas
 # Audio processing
 pydub
 ffmpeg-python
+yt-dlp
 
 # Optional ML / NLP support
 transformers
