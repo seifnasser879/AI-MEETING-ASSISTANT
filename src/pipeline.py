@@ -47,4 +47,3 @@ def pipeline(url: str):
         "vector_db": vector_store
     }
     
-print ("pipline ddone ")

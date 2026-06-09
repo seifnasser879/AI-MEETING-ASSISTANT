@@ -5,10 +5,7 @@ import re
 from config import text_path, llm
 
 
-# ---------------------------
-# 1. TEXT SPLITTER
-# ---------------------------
-def split_text(text, max_chars=4000, overlap=300):  # slightly smaller chunks
+def split_text(text, max_chars=4000, overlap=300):  
     chunks = []
     start = 0
 
